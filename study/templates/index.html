@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+<!-- ヘッダー情報のページタイトルを設定する -->
+{% block title %}学びを習慣に！{% endblock %}
+
+      {% block contents %}
+      
+      <!-- タイトルテンプレートの組み込み -->
+      {% include "study_title.html" %}
+
+      <!-- 投稿一覧テンプレートの組み込み -->
+      {% include "study_list.html" %}
+
+      {% include "pagination.html" %}
+      
+      {% endblock %}

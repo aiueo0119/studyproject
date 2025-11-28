@@ -1,0 +1,77 @@
+
+
+{% block contents %}
+   <div class="container mt-5 text-center">
+    <h1>勉強管理システム</h1>
+   </div>
+<div class="container mt-5">
+ 
+
+  <!-- 学習目標フォーム -->
+<h2>今週の目標を設定</h2>
+<form method="post" action="{% url 'study:set_goal' %}">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label>科目</label>
+    <input type="text" name="subject" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label>目標時間 (時間)</label>
+    <input type="number" step="0.5" name="weekly_target" class="form-control" required>
+  </div>
+  <button type="submit" class="btn btn-success">目標を設定</button>
+</form>
+
+<hr>
+
+<!-- 学習記録フォーム -->
+<h2>学習記録を追加</h2>
+<form method="post" action="{% url 'study:study_list' %}">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label>科目</label>
+    <input type="text" name="subject" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label>学習時間 (時間)</label>
+    <input type="number" step="0.5" name="study_time" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label>メモ</label>
+    <textarea name="note" class="form-control"></textarea>
+  </div>
+  <button type="submit" class="btn btn-primary">記録する</button>
+</form>
+
+  <hr>
+
+  <!-- 目標と進捗 -->
+  <h2>今週の目標と進捗</h2>
+  <table class="table">
+    <thead>
+      <tr><th>科目</th><th>目標時間</th><th>実績時間</th><th>達成率</th></tr>
+    </thead>
+    <tbody>
+      {% for subject, data in progress.items %}
+      <tr>
+        <td>{{ subject }}</td>
+        <td>{{ data.target }}分</td>
+        <td>{{ data.actual }}分</td>
+        <td>{{ data.rate }}%</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <!-- 学習履歴 -->
+  <h2>学習履歴</h2>
+  <ul>
+    {% for record in records %}
+      <li>{{ record.created_at|date:"m/d H:i" }} - {{ record.subject }} {{ record.study_time }}分 ({{ record.note }})</li>
+    {% empty %}
+      <li>まだ記録がありません</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}
+

@@ -1,0 +1,30 @@
+{% if messages %}
+  {% for message in messages %}
+    <div class="{{ message.tags }}">{{ message }}</div>
+  {% endfor %}
+{% endif %}
+
+<h1>お問い合わせフォーム</h1>
+<form method="post">
+  {% csrf_token %}
+
+  <!-- お名前 -->
+  <div class="mb-3">
+    <label for="name" class="form-label">お名前</label>
+    <input type="text" name="name" id="name" class="form-control" required>
+  </div>
+
+  <!-- メールアドレス -->
+  <div class="mb-3">
+    <label for="email" class="form-label">メールアドレス</label>
+    <input type="email" name="email" id="email" class="form-control" required>
+  </div>
+
+  <!-- メッセージ -->
+  <div class="mb-3">
+    <label for="message" class="form-label">メッセージ</label>
+    <textarea name="message" id="message" rows="5" class="form-control" required></textarea>
+  </div>
+
+  <button type="submit" class="btn btn-primary">送信</button>
+</form>
